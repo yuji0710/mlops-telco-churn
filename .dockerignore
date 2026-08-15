@@ -13,7 +13,5 @@ mlartifacts/
 zenml/
 *.db
 
-models/*.pkl
-
 .idea/
 .vscode/

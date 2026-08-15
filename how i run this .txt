@@ -1,1 +1,248 @@
-python -m pipelines.hello_pipeline
+
+python -c "from pipelines.training_pipeline import training_pipeline; training_pipeline.with_options(enable_cache=False)(new_data_path='data/new_data/telco_new_batch.csv')"
+uvicorn api.main:app --host 0.0.0.0 --port 8000
+ mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
+docker compose up -d
+docker ps
+
+ktop\project\mlops-telco-churn> docker images
+                                                                                                                                                        i Info →   U  In Use
+IMAGE                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+crop-yield-ml-mlflow:latest      d6eda429bcea       1.26GB          283MB        
+docker.n8n.io/n8nio/n8n:latest   49a4ba6f2a7c       2.46GB          382MB        
+flask-mlflow-api:latest          413e519e6b92       1.29GB          291MB    U   
+ghcr.io/mlflow/mlflow:v3.0.1     46ac09b4adba       1.16GB          260MB    U   
+grafana/grafana:latest           ab5cb380e3ff       1.58GB          379MB    U   
+hello-world:latest               96498ffd522e       25.9kB         9.49kB    U   
+my-python-app-app:latest         8fb7986f1f71        3.2GB          878MB    U   
+my-python-app:latest             7559842d09d7        1.6GB          411MB    U   
+prom/prometheus:latest           508729e0e2d1        359MB          107MB    U   
+telco-churn-api:latest           bd1ca1a4e146       1.29GB          291MB        
+telco-churn-mlops:latest         90a24fe3459f       1.37GB          307MB        
+(.venv) PS C:\Users\hmodi\OneDrive\Desktop\project\mlops-telco-churn> docker run -d --name telco-churn-api -p 8000:8000 telco-churn-api:latest
+54d67dac47a9b48c5e25c5a18e871f87dd66a9123ad2a498deb94a7266aa0787
+(.venv) PS C:\Users\hmodi\OneDrive\Desktop\project\mlops-telco-churn> docker PS
+(.venv) PS C:\Users\hmodi\OneDrive\Desktop\project\mlops-telco-churn> 
+
+
+
+
+
+n> python -c "from pipelines.training_pipeline import training_pipeline; training_pipeline.with_options(enable_cache=False)(new_data_path='data/new_data/telco_new_batch.csv')"
+============================================================
+MLFLOW PROMOTION SKIPPED
+Running training inside standalone Docker container.
+============================================================
+Daemon functionality is currently not supported on Windows.
+Initiating a new run for the pipeline: training_pipeline.
+Caching is disabled by default for training_pipeline.
+Using user: default
+Using stack: default
+  orchestrator: default
+  artifact_store: default
+  deployer: default
+  log_store: default
+  image_builder: temporary_default
+You can visualize your pipeline runs in the ZenML Dashboard. In order to try it locally, please run zenml login --local.
+Step ingest_data has started.
+============================================================
+DATA INGESTION
+============================================================
+Loading dataset from:
+data\initial\telco_initial.csv
+
+Dataset shape: (5634, 21)
+Number of columns: 21
+
+Columns:
+['customerID', 'gender', 'SeniorCitizen', 'Partner', 'Dependents', 'tenure', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'MonthlyCharges', 'TotalCharges', 'Churn']
+
+============================================================
+Step ingest_data has finished in 4.774s.
+Step ingest_data_2 has started.
+============================================================
+DATA INGESTION
+============================================================
+Loading dataset from:
+data\new_data\telco_new_batch.csv
+
+Dataset shape: (1409, 21)
+Number of columns: 21
+
+Columns:
+['customerID', 'gender', 'SeniorCitizen', 'Partner', 'Dependents', 'tenure', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'MonthlyCharges', 'TotalCharges', 'Churn']
+
+============================================================
+Step ingest_data_2 has finished in 2.788s.
+Step validate_data has started.
+============================================================
+DATA VALIDATION
+============================================================
+Dataset shape: (5634, 21)
+Required columns: PASS
+Total missing values: 0
+Missing-value check: PASS
+Churn values: ['Yes', 'No']
+
+Churn distribution:
+Churn
+No     4122
+Yes    1512
+Name: count, dtype: int64
+Class-balance check: PASS
+
+============================================================
+DATA VALIDATION PASSED
+============================================================
+Step validate_data has finished in 3.230s.
+Step validate_data_2 has started.
+============================================================
+DATA VALIDATION
+============================================================
+Dataset shape: (1409, 21)
+Required columns: PASS
+Total missing values: 0
+Missing-value check: PASS
+Churn values: ['Yes', 'No']
+
+Churn distribution:
+Churn
+No     1052
+Yes     357
+Name: count, dtype: int64
+Class-balance check: PASS
+
+============================================================
+DATA VALIDATION PASSED
+============================================================
+Step validate_data_2 has finished in 2.592s.
+Step combine_data has started.
+============================================================
+COMBINING INITIAL + NEW DATA
+============================================================
+Initial data shape: (5634, 21)
+New data shape:     (1409, 21)
+
+Combined dataset shape:
+(7043, 21)
+Duplicate customers removed: 0
+
+============================================================
+DATA COMBINATION COMPLETE
+============================================================
+Step combine_data has finished in 3.021s.
+Step preprocess_data has started.
+============================================================
+DATA PREPROCESSING
+============================================================
+TotalCharges converted to numeric.
+customerID removed.
+Rows removed because of missing TotalCharges: 11
+
+Feature shape: (7032, 19)
+Target shape: (7032,)
+
+Target distribution:
+Churn
+0    5163
+1    1869
+Name: count, dtype: int64
+
+Preprocessing completed successfully.
+Step preprocess_data has finished in 6.125s.
+Step train_model has started.
+============================================================
+MODEL TRAINING
+============================================================
+Training samples: 5625
+Testing samples:  1407
+
+Numeric features:
+['SeniorCitizen', 'tenure', 'MonthlyCharges', 'TotalCharges']
+
+Categorical features:
+['gender', 'Partner', 'Dependents', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod']
+
+Starting Optuna...
+[I 2026-08-15 11:58:46,250] A new study created in memory with name: no-name-38a43ab2-f7eb-465f-ad3d-398af01ef62f
+[I 2026-08-15 11:58:46,985] Trial 0 finished with value: 0.5443425076452599 and parameters: {'n_estimators': 207, 'max_depth': 13, 'min_samples_split': 8, 'min_samples_leaf': 1, 'max_features': 'sqrt'}. Best is trial 0 with value: 0.5443425076452599.
+[I 2026-08-15 11:58:47,561] Trial 1 finished with value: 0.5609756097560976 and parameters: {'n_estimators': 139, 'max_depth': 24, 'min_samples_split': 6, 'min_samples_leaf': 2, 'max_features': 'sqrt'}. Best is trial 1 with value: 0.5609756097560976.
+[I 2026-08-15 11:58:48,004] Trial 2 finished with value: 0.5468509984639017 and parameters: {'n_estimators': 142, 'max_depth': 19, 'min_samples_split': 4, 'min_samples_leaf': 8, 'max_features': 'log2'}. Best is trial 1 with value: 0.5609756097560976.
+[I 2026-08-15 11:58:48,506] Trial 3 finished with value: 0.5493171471927162 and parameters: {'n_estimators': 189, 'max_depth': 25, 'min_samples_split': 12, 'min_samples_leaf': 4, 'max_features': 'log2'}. Best is trial 1 with value: 0.5609756097560976.
+[I 2026-08-15 11:58:49,015] Trial 4 finished with value: 0.5476550680786687 and parameters: {'n_estimators': 169, 'max_depth': 14, 'min_samples_split': 4, 'min_samples_leaf': 4, 'max_features': 'log2'}. Best is trial 1 with value: 0.5609756097560976.
+[I 2026-08-15 11:58:49,327] Trial 5 finished with value: 0.5593984962406015 and parameters: {'n_estimators': 100, 'max_depth': 16, 'min_samples_split': 11, 'min_samples_leaf': 5, 'max_features': 'log2'}. Best is trial 1 with value: 0.5609756097560976.
+[I 2026-08-15 11:58:50,183] Trial 6 finished with value: 0.558282208588957 and parameters: {'n_estimators': 283, 'max_depth': 15, 'min_samples_split': 11, 'min_samples_leaf': 5, 'max_features': 'sqrt'}. Best is trial 1 with value: 0.5609756097560976.
+[I 2026-08-15 11:58:50,612] Trial 7 finished with value: 0.5570776255707762 and parameters: {'n_estimators': 134, 'max_depth': 24, 'min_samples_split': 8, 'min_samples_leaf': 6, 'max_features': 'log2'}. Best is trial 1 with value: 0.5609756097560976.
+[I 2026-08-15 11:58:51,452] Trial 8 finished with value: 0.5536547433903577 and parameters: {'n_estimators': 310, 'max_depth': 8, 'min_samples_split': 10, 'min_samples_leaf': 8, 'max_features': 'log2'}. Best is trial 1 with value: 0.5609756097560976.
+[I 2026-08-15 11:58:52,092] Trial 9 finished with value: 0.5579268292682927 and parameters: {'n_estimators': 202, 'max_depth': 17, 'min_samples_split': 11, 'min_samples_leaf': 6, 'max_features': 'sqrt'}. Best is trial 1 with value: 0.5609756097560976.
+[I 2026-08-15 11:58:53,285] Trial 10 finished with value: 0.526813880126183 and parameters: {'n_estimators': 398, 'max_depth': 6, 'min_samples_split': 15, 'min_samples_leaf': 1, 'max_features': 'sqrt'}. Best is trial 1 with value: 0.5609756097560976.
+[I 2026-08-15 11:58:53,698] Trial 11 finished with value: 0.5564142194744977 and parameters: {'n_estimators': 106, 'max_depth': 21, 'min_samples_split': 2, 'min_samples_leaf': 3, 'max_features': 'sqrt'}. Best is trial 1 with value: 0.5609756097560976.
+[I 2026-08-15 11:58:54,063] Trial 12 finished with value: 0.5632530120481928 and parameters: {'n_estimators': 101, 'max_depth': 10, 'min_samples_split': 7, 'min_samples_leaf': 2, 'max_features': 'sqrt'}. Best is trial 12 with value: 0.5632530120481928.
+[I 2026-08-15 11:58:54,556] Trial 13 finished with value: 0.5592705167173252 and parameters: {'n_estimators': 145, 'max_depth': 8, 'min_samples_split': 6, 'min_samples_leaf': 2, 'max_features': 'sqrt'}. Best is trial 12 with value: 0.5632530120481928.
+[I 2026-08-15 11:58:55,214] Trial 14 finished with value: 0.5602409638554217 and parameters: {'n_estimators': 250, 'max_depth': 11, 'min_samples_split': 7, 'min_samples_leaf': 2, 'max_features': 'sqrt'}. Best is trial 12 with value: 0.5632530120481928.
+[I 2026-08-15 11:58:55,862] Trial 15 finished with value: 0.5499231950844854 and parameters: {'n_estimators': 234, 'max_depth': 21, 'min_samples_split': 5, 'min_samples_leaf': 2, 'max_features': 'sqrt'}. Best is trial 12 with value: 0.5632530120481928.
+[I 2026-08-15 11:58:56,249] Trial 16 finished with value: 0.5662100456621004 and parameters: {'n_estimators': 126, 'max_depth': 22, 'min_samples_split': 2, 'min_samples_leaf': 3, 'max_features': 'sqrt'}. Best is trial 16 with value: 0.5662100456621004.
+[I 2026-08-15 11:58:56,595] Trial 17 finished with value: 0.5663189269746647 and parameters: {'n_estimators': 110, 'max_depth': 11, 'min_samples_split': 2, 'min_samples_leaf': 3, 'max_features': 'sqrt'}. Best is trial 17 with value: 0.5663189269746647.
+[I 2026-08-15 11:58:57,051] Trial 18 finished with value: 0.5016393442622951 and parameters: {'n_estimators': 170, 'max_depth': 5, 'min_samples_split': 2, 'min_samples_leaf': 4, 'max_features': 'sqrt'}. Best is trial 17 with value: 0.5663189269746647.
+[I 2026-08-15 11:58:58,002] Trial 19 finished with value: 0.5529953917050692 and parameters: {'n_estimators': 357, 'max_depth': 19, 'min_samples_split': 3, 'min_samples_leaf': 3, 'max_features': 'sqrt'}. Best is trial 17 with value: 0.5663189269746647.
+
+============================================================
+OPTUNA RESULTS
+============================================================
+Trials completed: 20
+Best F1: 0.5663
+
+Best parameters:
+n_estimators: 110
+max_depth: 11
+min_samples_split: 2
+min_samples_leaf: 3
+max_features: sqrt
+
+Training final model using best parameters...
+Final model training completed.
+
+Logging training information to MLflow...
+Trained model logged to MLflow.
+Training information logged successfully.
+============================================================
+Step train_model has finished in 38.686s.
+Step evaluate_model has started.
+============================================================
+MODEL EVALUATION + MLFLOW
+============================================================
+Testing samples: 1407
+
+============================================================
+MODEL RESULTS
+============================================================
+Accuracy : 0.7932
+Precision: 0.6397
+Recall   : 0.5080
+F1 Score : 0.5663
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    No Churn       0.83      0.90      0.86      1033
+       Churn       0.64      0.51      0.57       374
+
+    accuracy                           0.79      1407
+   macro avg       0.74      0.70      0.72      1407
+weighted avg       0.78      0.79      0.79      1407
+
+Logging evaluation metrics to MLflow...
+Evaluation metrics logged successfully.
+============================================================
+Step evaluate_model has finished in 1.207s.
+Pipeline run has finished in 1m3s.
+(.venv) PS C:\Users\hmodi\OneDrive\Desktop\project\mlops-telco-churn> 
+
+
+
+
+
+python -c "from mlflow import MlflowClient; c=MlflowClient(); v=c.get_model_version_by_alias('TelcoChurnModel','production'); print('Production Version:',v.version); print('Production F1:',v.tags.get('f1')); print('Status:',v.tags.get('status'))"
+Production Version: 1
+Production F1: 0.6328
+Status: production

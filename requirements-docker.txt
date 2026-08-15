@@ -10,3 +10,4 @@ Sqlalchemy-utils
 passlib
 pymysql
 pytest
+prometheus-client
