@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+joblib
+optuna
+mlflow
+zenml==0.96.3
+sqlmodel
+Sqlalchemy-utils
+passlib
+pymysql
+pytest
